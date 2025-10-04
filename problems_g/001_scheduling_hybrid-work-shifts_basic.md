@@ -46,9 +46,9 @@ Minimize preference violations and balance workload while meeting all hard const
 Employees, days, shifts, skills; binary assignment and modality decisions.
 
 ### Variable space
-- x[e,d,s] ∈ {0,1}: employee e works shift s on day d
-- y[e,d,s] ∈ {0,1}: employee e is on-site (1) vs remote (0) if working
-- z[e] ∈ ℤ: total assigned shifts
+- $x_{e,d,s} \in \{0,1\}$: employee $e$ works shift $s$ on day $d$
+- $y_{e,d,s} \in \{0,1\}$: employee $e$ is on-site ($1$) vs remote ($0$) if working
+- $z_e \in \mathbb{Z}$: total number of shifts assigned to employee $e$
 
 ### Constraints
 - For all e,d: Σ_s x[e,d,s] ≤ 1
