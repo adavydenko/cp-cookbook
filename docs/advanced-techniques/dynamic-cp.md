@@ -23,6 +23,8 @@ Dynamic constraint programming addresses problems where the variable space, cons
 
 **Concept**: Reuse previous solutions when making small changes.
 
+This incremental solver maintains model state and reuses previous solutions when making small changes, significantly improving performance for dynamic problems by avoiding full re-solving.
+
 ```python
 class IncrementalSolver:
     def __init__(self):
@@ -66,6 +68,8 @@ class IncrementalSolver:
 ### 2. Rolling Horizon Optimization
 
 **Concept**: Solve overlapping time windows, implementing only immediate decisions.
+
+This rolling horizon approach solves optimization problems in overlapping time windows, implementing only immediate decisions while maintaining flexibility for future changes. This balances solution quality with computational efficiency.
 
 ```python
 class RollingHorizonScheduler:
@@ -157,6 +161,8 @@ class RollingHorizonScheduler:
 
 **Concept**: Dynamically adjust constraint strictness based on problem evolution.
 
+This adaptive constraint manager allows constraints to be violated with penalties, automatically adjusting penalty weights based on violation patterns to maintain solution quality while accommodating changing problem conditions.
+
 ```python
 class AdaptiveConstraintManager:
     def __init__(self):
@@ -215,6 +221,8 @@ class AdaptiveConstraintManager:
 ### 4. Event-Driven Constraint Updates
 
 **Concept**: Respond to external events by modifying the constraint model.
+
+This event-driven optimizer processes external events (demand changes, resource failures, new tasks) by dynamically updating the constraint model and triggering re-optimization when significant changes occur.
 
 ```python
 class EventDrivenOptimizer:
@@ -302,6 +310,8 @@ class EventDrivenOptimizer:
 
 ### **Supply Chain Optimization**
 
+This supply chain optimization system handles dynamic disruptions by finding alternative suppliers, updating sourcing constraints, and re-optimizing decisions when suppliers become unavailable or demand forecasts change significantly.
+
 ```python
 class DynamicSupplyChain:
     def __init__(self):
@@ -344,6 +354,8 @@ class DynamicSupplyChain:
 ```
 
 ### **Real-Time Scheduling**
+
+This real-time scheduler adapts to task completion delays and urgent task arrivals by either inserting tasks with minimal disruption or re-optimizing the entire schedule when necessary, maintaining schedule quality under dynamic conditions.
 
 ```python
 class RealTimeScheduler:

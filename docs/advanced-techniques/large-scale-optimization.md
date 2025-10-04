@@ -35,6 +35,9 @@ When constraint programming problems exceed available memory or computational ca
 **Concept**: Break large problems into smaller, manageable subproblems.
 
 #### **Spatial Decomposition**
+
+This spatial decomposition class partitions large problems into geographic or logical regions, solving each region independently and then coordinating boundary interactions. It handles the complexity of global optimization by breaking it into manageable local subproblems.
+
 ```python
 class SpatialDecomposer:
     def __init__(self, problem_domain):
@@ -116,6 +119,9 @@ class SpatialDecomposer:
 ```
 
 #### **Temporal Decomposition**
+
+This temporal decomposition approach solves problems using overlapping time windows, allowing for incremental decision-making while maintaining solution quality. It's particularly effective for scheduling and planning problems with long time horizons.
+
 ```python
 class TemporalDecomposer:
     def __init__(self, time_horizon, window_size, overlap_size):
@@ -166,6 +172,8 @@ class TemporalDecomposer:
 ### 2. Streaming and Incremental Processing
 
 **Concept**: Process data and constraints incrementally without loading everything into memory.
+
+This streaming optimizer processes variables and constraints as they arrive, managing memory usage by flushing solved variables and deferring irrelevant constraints. It enables solving problems that exceed available memory by processing data incrementally.
 
 ```python
 class StreamingOptimizer:
@@ -267,6 +275,8 @@ class StreamingOptimizer:
 
 **Concept**: Create multiple levels of decision-making with different granularities.
 
+This hierarchical optimizer solves problems at multiple levels of abstraction, from strategic high-level decisions down to detailed operational choices. It uses higher-level solutions to guide lower-level problem solving, enabling efficient handling of complex multi-scale problems.
+
 ```python
 class HierarchicalOptimizer:
     def __init__(self, hierarchy_levels):
@@ -356,6 +366,8 @@ supply_chain_hierarchy = [
 ### 4. Parallel and Distributed Solving
 
 **Concept**: Leverage multiple processors/machines to solve large problems.
+
+This parallel optimizer distributes subproblems across multiple processors or machines, solving them concurrently and then combining results. It significantly reduces solving time for problems that can be decomposed into independent subproblems.
 
 ```python
 import multiprocessing as mp
@@ -458,6 +470,9 @@ class DistributedOptimizer:
 ## 🚀 Memory Management Strategies
 
 ### **Variable Lifecycle Management**
+
+This lifecycle manager tracks variable usage and automatically evicts stale variables to maintain memory limits. It ensures efficient memory usage by removing variables that haven't been accessed recently while preserving solved solutions.
+
 ```python
 class VariableLifecycleManager:
     def __init__(self, memory_limit):
@@ -490,6 +505,9 @@ class VariableLifecycleManager:
 ```
 
 ### **Constraint Sparsity Exploitation**
+
+This sparse constraint manager exploits the fact that most constraints involve only a small subset of variables. It maintains a constraint graph to efficiently retrieve only relevant constraints, reducing memory usage and improving performance for large-scale problems.
+
 ```python
 class SparseConstraintManager:
     def __init__(self):
@@ -518,6 +536,9 @@ class SparseConstraintManager:
 ## 📊 Performance Optimization
 
 ### **Monitoring and Profiling**
+
+This profiler monitors performance metrics for large-scale optimization, tracking memory usage, solving time, solution quality, and decomposition overhead. It provides insights for optimizing decomposition strategies and identifying performance bottlenecks.
+
 ```python
 class LargeScaleProfiler:
     def __init__(self):
@@ -559,6 +580,9 @@ class LargeScaleProfiler:
 ```
 
 ### **Adaptive Strategies**
+
+This adaptive decomposer learns from historical performance to automatically select the best decomposition strategy for each problem. It uses machine learning to predict performance and continuously improves strategy selection based on solving experience.
+
 ```python
 class AdaptiveDecomposer:
     def __init__(self):
