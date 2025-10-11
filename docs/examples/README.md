@@ -42,6 +42,8 @@ Place N queens on an N×N chessboard such that no two queens attack each other.
 
 ### **Complete Implementation**
 
+This comprehensive N-Queens solver demonstrates constraint programming techniques including variable creation, constraint modeling, symmetry breaking, and solution analysis. It provides multiple solving strategies and includes visualization capabilities for educational purposes.
+
 ```python
 """
 N-Queens Problem: Complete Implementation with Multiple Solution Approaches
@@ -331,6 +333,8 @@ if __name__ == "__main__":
 6. **Performance Optimization**: Comparing different solving approaches
 
 ### **Extensions and Variations**
+
+This code demonstrates advanced N-Queens variations including forbidden squares, weighted optimization, and extended constraint modeling. These extensions show how to adapt the basic problem to handle additional requirements and optimization objectives.
 
 ```python
 # Extension 1: N-Queens with forbidden squares

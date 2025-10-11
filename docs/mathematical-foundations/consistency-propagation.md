@@ -53,6 +53,9 @@ A CSP is globally consistent if it is strong n-consistent where n is the number 
 ### **AC-3 Algorithm**
 
 **Algorithm 1 (AC-3):**
+
+This is the classic arc consistency algorithm that maintains a queue of arcs to be revised. It repeatedly removes inconsistent values from domains until no more revisions are possible, ensuring arc consistency across all constraints.
+
 ```
 function AC3(CSP):
     queue = {(xᵢ, xⱼ) | constraint exists between xᵢ and xⱼ}
@@ -85,6 +88,9 @@ AC-3 runs in O(ed³) time where e is the number of edges and d is the maximum do
 ### **AC-4 Algorithm**
 
 **Algorithm 2 (AC-4):**
+
+This is an optimal arc consistency algorithm that uses support counting to avoid redundant work. It maintains counters for each value-support pair and only revises arcs when supports are lost, making it more efficient than AC-3.
+
 ```
 function AC4(CSP):
     // Initialize support sets
@@ -128,6 +134,9 @@ Both AC-6 and AC-7 run in O(ed²) time with better constants than AC-4.
 ### **PC-1 Algorithm**
 
 **Algorithm 5 (PC-1):**
+
+This algorithm establishes path consistency by iteratively applying the path consistency rule until no more changes occur. It's a simple but potentially inefficient approach that may perform redundant operations.
+
 ```
 function PC1(CSP):
     repeat:
@@ -147,6 +156,9 @@ PC-1 runs in O(n³d⁶) time.
 ### **PC-2 Algorithm**
 
 **Algorithm 6 (PC-2):**
+
+This improved path consistency algorithm uses a queue-based approach similar to AC-3. It only processes paths when changes occur, making it more efficient than PC-1 by avoiding redundant operations.
+
 ```
 function PC2(CSP):
     queue = {(xᵢ, xⱼ, xₖ) | xᵢ, xⱼ, xₖ are distinct}
@@ -177,6 +189,9 @@ PC-2 runs in O(n³d⁴) time.
 ### **General k-Consistency Algorithm**
 
 **Algorithm 7 (k-Consistency):**
+
+This algorithm establishes k-consistency by ensuring that any consistent instantiation of k-1 variables can be extended to any kth variable. It's a generalization of arc consistency (k=2) and path consistency (k=3).
+
 ```
 function kConsistency(CSP, k):
     for i = 1 to k:
@@ -194,6 +209,9 @@ k-consistency can be achieved in O(nᵏdᵏ) time.
 ### **Strong k-Consistency**
 
 **Definition 7 (Strong k-Consistency Algorithm):**
+
+This algorithm establishes strong k-consistency by ensuring the CSP is j-consistent for all j ≤ k. It applies consistency algorithms in increasing order of j, building up to the desired level of consistency.
+
 ```
 function StrongKConsistency(CSP, k):
     for i = 1 to k:
@@ -218,6 +236,9 @@ function iConsistency(CSP, i):
 A constraint c is generalized arc consistent if for every variable xᵢ in var(c) and every value a ∈ Dᵢ, there exists a tuple in rel(c) that includes a.
 
 **Algorithm 8 (GAC for Table Constraint):**
+
+This algorithm establishes generalized arc consistency for table constraints by checking if each value in each domain has at least one support in the constraint's relation. It's essential for handling complex constraints defined by explicit tables.
+
 ```
 function GACTable(constraint c, domains D):
     for each variable xᵢ in var(c):
@@ -235,6 +256,9 @@ function GACTable(constraint c, domains D):
 A constraint c is bound consistent if for every variable xᵢ and its bounds [minᵢ, maxᵢ], there exist values for other variables within their bounds that satisfy c.
 
 **Algorithm 9 (Bound Consistency for Linear Constraints):**
+
+This algorithm establishes bound consistency for linear constraints by tightening the bounds of variables based on the constraint. It's more efficient than domain consistency for continuous variables and provides good pruning for linear constraints.
+
 ```
 function BoundConsistency(constraint Σaᵢxᵢ ≤ b, domains [minᵢ, maxᵢ]):
     for each variable xᵢ:
@@ -252,6 +276,9 @@ function BoundConsistency(constraint Σaᵢxᵢ ≤ b, domains [minᵢ, maxᵢ])
 ### **Constraint Propagation Framework**
 
 **Algorithm 10 (Generic Propagation):**
+
+This generic propagation algorithm applies all constraint propagators in a queue-based manner. It processes constraints that have been affected by domain changes, ensuring that all constraints remain consistent with the current domains.
+
 ```
 function Propagate(CSP):
     queue = all constraints
@@ -272,6 +299,9 @@ function Propagate(CSP):
 - **Domain change:** Any change to a domain
 
 **Algorithm 11 (Event-Driven Propagation):**
+
+This event-driven propagation algorithm only processes constraints when specific domain events occur (like domain reductions or assignments). It's more efficient than generic propagation by avoiding unnecessary constraint processing.
+
 ```
 function EventDrivenPropagate(CSP):
     event_queue = initial_events
@@ -291,6 +321,9 @@ function EventDrivenPropagate(CSP):
 Constraints are only propagated when their variables are accessed or modified.
 
 **Algorithm 12 (Lazy Propagation):**
+
+This lazy propagation algorithm only propagates constraints when they are actually needed during search. It defers expensive propagation operations until the search algorithm requires the information, potentially saving computational effort.
+
 ```
 function LazyPropagate(variable x):
     for each constraint c involving x:
@@ -309,6 +342,9 @@ function LazyPropagate(variable x):
 Maintain consistency after domain changes without recomputing from scratch.
 
 **Algorithm 13 (Incremental AC):**
+
+This incremental arc consistency algorithm only processes arcs that are affected by domain changes. It maintains the current state of arc consistency and only updates the necessary parts when domains change, making it more efficient than full AC re-computation.
+
 ```
 function IncrementalAC(domain_changes):
     for each (xᵢ, removed_values) in domain_changes:
@@ -329,6 +365,9 @@ function IncrementalAC(domain_changes):
 Verify that a CSP is consistent without modifying domains.
 
 **Algorithm 14 (Consistency Check):**
+
+This algorithm checks whether a CSP is consistent by verifying that all constraints are satisfied and no domain is empty. It's used to validate the current state of the CSP before or after propagation operations.
+
 ```
 function ConsistencyCheck(CSP):
     for each constraint c:
@@ -343,6 +382,9 @@ function ConsistencyCheck(CSP):
 Restore consistency after constraint additions or modifications.
 
 **Algorithm 15 (Consistency Restoration):**
+
+This algorithm restores consistency after adding new constraints to a CSP. It applies appropriate propagation algorithms to ensure the CSP remains consistent with the new constraints, potentially reducing domains.
+
 ```
 function RestoreConsistency(CSP, new_constraints):
     for each new constraint c:
@@ -362,6 +404,9 @@ function RestoreConsistency(CSP, new_constraints):
 A CSP is singleton arc consistent if for every variable xᵢ and every value a ∈ Dᵢ, the CSP with xᵢ = {a} is arc consistent.
 
 **Algorithm 16 (Singleton AC):**
+
+This algorithm establishes singleton arc consistency by temporarily assigning each value to each variable and checking if the resulting CSP is arc consistent. It's a stronger form of consistency that can detect more dead ends.
+
 ```
 function SingletonAC(CSP):
     for each variable xᵢ:
@@ -380,6 +425,9 @@ function SingletonAC(CSP):
 A constraint c is relationally arc consistent if for every variable xᵢ in var(c) and every value a ∈ Dᵢ, there exists a tuple in rel(c) that includes a and is consistent with all other constraints.
 
 **Algorithm 17 (Relational AC):**
+
+This algorithm establishes relational arc consistency for complex constraints by ensuring that each value in each variable's domain has at least one support in the constraint's relation. It's particularly useful for table constraints and other complex constraint types.
+
 ```
 function RelationalAC(constraint c):
     for each variable xᵢ in var(c):
@@ -397,6 +445,9 @@ function RelationalAC(constraint c):
 For soft constraints with weights, maintain consistency while minimizing total weight of violated constraints.
 
 **Algorithm 18 (Soft AC):**
+
+This algorithm establishes soft arc consistency for constraint satisfaction problems with soft constraints. It considers the cost of constraint violations and maintains consistency while minimizing the total cost of violations.
+
 ```
 function SoftAC(soft_CSP):
     for each constraint c with weight w(c):

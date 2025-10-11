@@ -24,6 +24,9 @@ Simple scheduling involves assigning tasks to time slots while respecting resour
 4. **Duration**: Tasks have fixed durations
 
 ### **Mathematical Expression**
+
+This mathematical formulation defines the core constraints for simple scheduling problems. It specifies time window constraints, precedence relationships, and resource capacity limits using formal mathematical notation.
+
 ```
 ∀i: start[i] ∈ [earliest[i], latest[i]]
 ∀i: start[i] + duration[i] ≤ T
@@ -32,6 +35,10 @@ Simple scheduling involves assigning tasks to time slots while respecting resour
 ```
 
 ## Complete Implementation
+
+This comprehensive implementation provides a complete simple scheduling solver with task and resource management, constraint handling, and solution analysis. It demonstrates the full workflow from problem setup to solution extraction and visualization.
+
+**Complete Simple Scheduling Solver**: This comprehensive Python implementation provides a full-featured scheduling solver using Google OR-Tools CP-SAT. It includes task and resource management, multiple solving objectives (makespan minimization, cost optimization, deadline handling), constraint verification, and Gantt chart visualization. The code demonstrates constraint programming techniques for resource allocation and time management.
 
 ```python
 """
@@ -585,6 +592,11 @@ if __name__ == "__main__":
 ## Extensions and Variations
 
 ### **Extension 1: Multi-Resource Tasks**
+
+This extension handles tasks that require multiple resources simultaneously, extending the basic scheduling model to support complex resource requirements where tasks need combinations of different resource types.
+
+**Multi-Resource Scheduling Implementation**: This code extends the basic scheduling model to handle tasks requiring multiple resources simultaneously. It adds constraints to ensure each task is assigned to all its required resources and maintains resource capacity limits across all resource types.
+
 ```python
 def solve_multi_resource_scheduling(self) -> Optional[Dict[int, int]]:
     """Solve scheduling with tasks requiring multiple resources"""
@@ -606,6 +618,11 @@ def solve_multi_resource_scheduling(self) -> Optional[Dict[int, int]]:
 ```
 
 ### **Extension 2: Flexible Resource Assignment**
+
+This extension allows tasks to be assigned to any available resource from a set of compatible resources, providing flexibility in resource allocation while maintaining capacity constraints and task requirements.
+
+**Flexible Resource Assignment Implementation**: This code implements flexible resource assignment where tasks can be assigned to any compatible resource from a set of available options. It adds constraints to ensure each task is assigned to at least one suitable resource while maintaining resource capacity limits.
+
 ```python
 def solve_flexible_assignment(self) -> Optional[Dict[int, int]]:
     """Solve with flexible resource assignment"""
@@ -630,6 +647,11 @@ def solve_flexible_assignment(self) -> Optional[Dict[int, int]]:
 ```
 
 ### **Extension 3: Stochastic Scheduling**
+
+This extension handles uncertainty in task durations and resource availability by considering multiple scenarios and finding robust solutions that work well across different possible outcomes.
+
+**Stochastic Scheduling Implementation**: This code implements stochastic scheduling to handle uncertainty in task durations and resource availability. It considers multiple scenarios with different duration estimates and finds solutions that work across various possible outcomes, providing robust scheduling under uncertainty.
+
 ```python
 def solve_stochastic_scheduling(self, scenarios: List[Dict]) -> Optional[Dict[int, int]]:
     """Solve stochastic scheduling with multiple scenarios"""

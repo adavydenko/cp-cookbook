@@ -21,12 +21,21 @@ Graph coloring is the problem of assigning colors to vertices of a graph such th
 2. **Domain Constraint**: Each vertex gets exactly one color
 
 ### **Mathematical Expression**
+
+This mathematical formulation defines the core constraints for graph coloring problems. It specifies that each vertex must be assigned a color from the available set and that adjacent vertices must have different colors.
+
+**Mathematical Constraints**: This code block shows the formal mathematical representation of graph coloring constraints. The first constraint ensures each vertex gets exactly one color from the available set {1, 2, ..., k}, while the second constraint guarantees that adjacent vertices (connected by edges) must have different colors.
+
 ```
 ∀v ∈ V: color[v] ∈ {1, 2, ..., k}
 ∀(u,v) ∈ E: color[u] ≠ color[v]
 ```
 
 ## Complete Implementation
+
+This comprehensive implementation provides a complete graph coloring solver with graph analysis, constraint handling, and solution visualization. It demonstrates the full workflow from graph setup to solution extraction and chromatic number calculation.
+
+**Complete Graph Coloring Solver**: This comprehensive Python implementation provides a full-featured graph coloring solver using Google OR-Tools CP-SAT. It includes multiple solving strategies (basic coloring, minimum coloring, weighted coloring), graph analysis tools, benchmarking capabilities, and visualization features. The code demonstrates constraint programming techniques for graph coloring with extensions for color preferences and edge coloring.
 
 ```python
 """
@@ -462,6 +471,9 @@ if __name__ == "__main__":
 ## Extensions and Variations
 
 ### **Extension 1: List Coloring**
+
+**List Coloring Implementation**: This code implements list coloring, a variant where each vertex can only use colors from a predefined list. The function adds constraints to ensure each vertex uses exactly one color from its allowed list, then solves the coloring problem with these additional restrictions.
+
 ```python
 def solve_list_coloring(self, color_lists: Dict[int, List[int]]) -> Optional[Dict[int, int]]:
     """Solve list coloring where each vertex has a restricted color list"""
@@ -482,6 +494,9 @@ def solve_list_coloring(self, color_lists: Dict[int, List[int]]) -> Optional[Dic
 ```
 
 ### **Extension 2: Weighted Coloring**
+
+**Weighted Coloring Implementation**: This code implements weighted graph coloring where different colors have associated costs. The solver minimizes the total weight of the coloring by adding an objective function that sums the weights of all assigned colors, finding the most cost-effective valid coloring.
+
 ```python
 def solve_weighted_coloring(self, color_weights: Dict[int, int]) -> Tuple[Optional[Dict[int, int]], int]:
     """Solve weighted coloring minimizing total weight"""
@@ -500,6 +515,9 @@ def solve_weighted_coloring(self, color_weights: Dict[int, int]) -> Tuple[Option
 ```
 
 ### **Extension 3: Edge Coloring**
+
+**Edge Coloring Implementation**: This code implements edge coloring, where colors are assigned to edges instead of vertices. The constraint ensures that edges sharing a common vertex must have different colors. This is useful for scheduling problems where adjacent tasks cannot overlap in time.
+
 ```python
 def solve_edge_coloring(self) -> Optional[Dict[Tuple, int]]:
     """Solve edge coloring problem"""

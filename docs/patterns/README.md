@@ -40,6 +40,9 @@ This section documents proven patterns and templates that appear repeatedly in c
 ### **Constraint Pattern Library**
 
 #### **Selection Patterns**
+
+*These patterns handle selection problems where you need to choose specific items from available options. The first pattern ensures exactly k items are selected from n options, the second limits selections to at most one per group, and the third implements mutually exclusive selections across different groups.*
+
 ```python
 # Pattern: Choose exactly k items from n options
 def choose_k_from_n(model, items, k):
@@ -66,6 +69,9 @@ def mutually_exclusive(model, option_groups):
 ```
 
 #### **Sequence Patterns**
+
+*These patterns manage sequential constraints in ordered data. The first pattern enforces minimum and maximum consecutive sequence lengths, while the second prevents specific forbidden subsequences from appearing in the sequence.*
+
 ```python
 # Pattern: Consecutive sequence constraints
 def consecutive_sequence(model, sequence_vars, min_length, max_length):
@@ -114,6 +120,9 @@ def forbidden_patterns(model, sequence_vars, forbidden_patterns):
 ```
 
 #### **Resource Patterns**
+
+*These patterns handle resource allocation and management problems. The first pattern models resources with sequence-dependent setup times between tasks, while the second implements a shared resource pool where tasks can be assigned to any compatible resource from the pool.*
+
 ```python
 # Pattern: Resource capacity constraints with setup times
 def resource_with_setup(model, tasks, resource_capacity, setup_times):
@@ -201,6 +210,9 @@ def shared_resource_pool(model, tasks, resources, requirements):
 ```
 
 #### **Logic Patterns**
+
+*These patterns implement complex logical relationships in constraint models. The first pattern handles if-then-else logic with conditional constraint activation, the second creates implication chains, and the third manages complex logical combinations using intermediate variables.*
+
 ```python
 # Pattern: If-then-else logic
 def if_then_else_constraint(model, condition, then_constraint, else_constraint):

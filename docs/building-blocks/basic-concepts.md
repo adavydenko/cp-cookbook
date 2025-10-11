@@ -162,6 +162,9 @@ A CSP is a triple (X, D, C) where:
 - C = {c₁, c₂, ..., cₘ} is a set of constraints
 
 **CSP Example:**
+
+This example shows a simple constraint satisfaction problem with three variables, each having a domain of {1, 2, 3, 4}, and three binary constraints ensuring all variables have different values. This is a classic graph coloring problem in disguise.
+
 ```
 Variables: x, y, z ∈ {1, 2, 3, 4}
 Constraints: x ≠ y, y ≠ z, x ≠ z
@@ -173,6 +176,9 @@ Constraints: x ≠ y, y ≠ z, x ≠ z
 A COP extends a CSP with an objective function to minimize or maximize.
 
 **COP Example:**
+
+This example extends the CSP with an objective function to minimize the sum of all variables. It demonstrates how constraint optimization problems combine constraint satisfaction with optimization goals, requiring the solver to find the best solution among all feasible ones.
+
 ```
 Variables: x, y, z ∈ {1, 2, 3, 4}
 Constraints: x ≠ y, y ≠ z, x ≠ z

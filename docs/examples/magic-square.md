@@ -5,6 +5,9 @@
 A magic square is an n×n grid filled with distinct integers from 1 to n² such that the sum of numbers in each row, each column, and both main diagonals are equal. The common sum is called the "magic constant."
 
 **Magic Constant Formula:**
+
+This formula calculates the magic constant for an n×n magic square, which is the sum that each row, column, and diagonal must equal. It's derived from the fact that the sum of all numbers from 1 to n² is n²(n² + 1)/2, and this sum is distributed equally among n rows.
+
 ```
 M = n(n² + 1) / 2
 ```
@@ -21,6 +24,9 @@ M = n(n² + 1) / 2
 4. **Diagonal Sums**: Both diagonals sum to magic constant M
 
 ### **Mathematical Expression**
+
+This mathematical formulation defines the core constraints for magic square problems. It specifies the domain constraints, AllDifferent constraint, and the sum constraints for rows, columns, and diagonals.
+
 ```
 ∀i,j: square[i][j] ∈ {1, 2, ..., n²}
 AllDifferent(square[1][1], square[1][2], ..., square[n][n])
@@ -31,6 +37,10 @@ AllDifferent(square[1][1], square[1][2], ..., square[n][n])
 ```
 
 ## Complete Implementation
+
+This comprehensive implementation provides a complete magic square solver with constraint handling, solution analysis, and visualization. It demonstrates the full workflow from problem setup to solution extraction and magic square validation.
+
+**Complete Magic Square Solver**: This comprehensive Python implementation provides a full-featured magic square solver using Google OR-Tools CP-SAT. It includes AllDifferent constraints, arithmetic sum constraints for rows/columns/diagonals, symmetry breaking techniques, solution verification, and visualization capabilities. The code demonstrates constraint programming techniques for mathematical puzzles and combinatorial problems.
 
 ```python
 """
@@ -469,6 +479,9 @@ if __name__ == "__main__":
 ## Extensions and Variations
 
 ### **Extension 1: Magic Square with Additional Constraints**
+
+**Magic Square with Center Constraint**: This code extends the basic magic square solver to include additional constraints, such as fixing specific values in certain positions. It demonstrates how to add custom constraints to the existing model while maintaining all the original magic square properties.
+
 ```python
 def magic_square_with_center_constraint(n, center_value):
     """Magic square with fixed center value"""
@@ -484,6 +497,9 @@ def magic_square_with_center_constraint(n, center_value):
 ```
 
 ### **Extension 2: Magic Square with Minimum/Maximum Values**
+
+**Magic Square with Value Bounds**: This code implements magic squares with constrained value ranges, allowing for custom number sets instead of the standard 1 to n² sequence. It demonstrates how to modify variable domains while maintaining the magic square constraints.
+
 ```python
 def magic_square_with_bounds(n, min_val, max_val):
     """Magic square with constrained value ranges"""
@@ -500,6 +516,9 @@ def magic_square_with_bounds(n, min_val, max_val):
 ```
 
 ### **Extension 3: Magic Square Optimization**
+
+**Magic Square with Optimization**: This code implements magic square optimization where different positions have associated weights, and the solver finds the magic square that minimizes the total weighted sum. It demonstrates how to add objective functions to constraint satisfaction problems.
+
 ```python
 def magic_square_optimization(n, weights):
     """Magic square minimizing weighted sum"""

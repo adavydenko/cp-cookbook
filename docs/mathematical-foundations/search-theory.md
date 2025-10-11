@@ -58,6 +58,23 @@ Effective pruning can reduce search space from O(dⁿ) to O(d^k) where k < n.
 ### **Basic Backtracking**
 
 **Algorithm 1 (Basic Backtracking):**
+This is the fundamental backtracking algorithm that systematically explores the 
+search space by assigning values to variables and backtracking when constraints 
+are violated. It uses a recursive approach to build complete assignments one 
+variable at a time.
+This is the fundamental backtracking algorithm that systematically explores the 
+search space by assigning values to variables and backtracking when constraints 
+are violated. It uses a recursive approach to build complete assignments one 
+variable at a time.
+**What is "backtracking"?**
+
+Backtracking is a classic search algorithm used in constraint programming and artificial intelligence to solve problems by exploring possible assignments incrementally. The key idea is to assign values to variables one by one, proceeding recursively. If at any point a partial assignment violates a constraint, the algorithm "backtracks": it undoes the most recent assignment(s) and tries another value. This way, the search systematically explores all possible assignments but avoids unpromising paths as soon as inconsistencies are detected, which saves substantial computational effort.
+
+**Intuitive Explanation:**
+Imagine trying to solve a puzzle by making choices step by step. If you reach a dead end (an invalid state), you go back to the previous decision and try a different option. This process continues until you find a solution or exhaust all possibilities.
+
+**Basic Backtracking Algorithm (Pseudocode):**
+
 ```
 function Backtrack(assignment, CSP):
     if assignment is complete:
@@ -74,12 +91,18 @@ function Backtrack(assignment, CSP):
     return failure
 ```
 
+In summary, backtracking is a depth-first search method that constructs solutions incrementally and abandons paths as soon as they violate constraints, systematically covering the entire search space if needed.
+```
+
 **Theorem 3 (Backtracking Complexity):**
 Basic backtracking has time complexity O(dⁿ) in the worst case.
 
 ### **Backtracking with Consistency**
 
 **Algorithm 2 (Backtracking with AC):**
+
+This enhanced backtracking algorithm incorporates arc consistency checking before each recursive call. It applies AC3 to filter out inconsistent values from domains, potentially reducing the search space and improving efficiency.
+
 ```
 function BacktrackAC(assignment, CSP):
     if assignment is complete:
@@ -105,6 +128,9 @@ Backtracking with arc consistency often reduces search time significantly, thoug
 ### **Backtracking with Forward Checking**
 
 **Algorithm 3 (Forward Checking):**
+
+This algorithm implements forward checking, which immediately removes values from unassigned variables that become inconsistent after each assignment. The ForwardCheck function validates that all unassigned variables still have valid values after the current assignment.
+
 ```
 function BacktrackFC(assignment, CSP):
     if assignment is complete:
@@ -136,6 +162,9 @@ function ForwardCheck(assignment, CSP):
 ### **Backtracking with Constraint Propagation**
 
 **Algorithm 4 (Backtracking with Propagation):**
+
+This algorithm applies constraint propagation at each node to reduce domains before branching. It includes domain restoration when backtracking to ensure the search state is properly maintained across recursive calls.
+
 ```
 function BacktrackProp(assignment, CSP):
     if assignment is complete:
@@ -165,6 +194,9 @@ function BacktrackProp(assignment, CSP):
 Choose the variable with the smallest domain size.
 
 **Algorithm 5 (MCV Selection):**
+
+This implements the Most Constrained Variable heuristic, selecting the unassigned variable with the smallest domain size. This strategy reduces the branching factor by choosing variables that are most likely to lead to failure quickly.
+
 ```
 function SelectMCV(assignment, CSP):
     unassigned = {x | x not in assignment}
@@ -178,6 +210,9 @@ MCV reduces the branching factor, potentially reducing search time exponentially
 Choose the variable involved in the most constraints with unassigned variables.
 
 **Algorithm 6 (Most Constraining Selection):**
+
+This heuristic selects the variable involved in the most constraints with other unassigned variables. By choosing the most constraining variable, it helps propagate constraints more effectively and reduces the search space.
+
 ```
 function SelectMostConstraining(assignment, CSP):
     unassigned = {x | x not in assignment}
@@ -188,6 +223,9 @@ function SelectMostConstraining(assignment, CSP):
 Choose the variable connected to the most unassigned variables.
 
 **Algorithm 7 (Degree Selection):**
+
+This degree heuristic selects the variable connected to the most other unassigned variables through constraints. It prioritizes variables that will have the most impact on the remaining search space.
+
 ```
 function SelectDegree(assignment, CSP):
     unassigned = {x | x not in assignment}
@@ -200,6 +238,9 @@ function SelectDegree(assignment, CSP):
 Choose the value that eliminates the fewest choices for neighboring variables.
 
 **Algorithm 8 (LCV Selection):**
+
+This implements the Least Constraining Value heuristic, which orders values by how many choices they eliminate for neighboring variables. Values that eliminate fewer choices are tried first, leaving more options for future assignments.
+
 ```
 function OrderLCV(var, assignment, CSP):
     values = D_var
@@ -218,6 +259,9 @@ function OrderLCV(var, assignment, CSP):
 Choose values randomly to avoid systematic bias.
 
 **Algorithm 9 (Random Selection):**
+
+This simple heuristic randomly shuffles the domain values to avoid systematic bias in value selection. Randomization can help escape from poor search paths and explore the search space more uniformly.
+
 ```
 function OrderRandom(var, assignment, CSP):
     values = D_var
@@ -231,6 +275,9 @@ function OrderRandom(var, assignment, CSP):
 When multiple variables have the same constraint count, use a secondary heuristic.
 
 **Algorithm 10 (Combined Selection):**
+
+This algorithm combines multiple heuristics using a hierarchical approach. It first applies the most constrained variable heuristic, then uses most constraining as a tie-breaker, and finally falls back to random selection when multiple variables are still tied.
+
 ```
 function SelectCombined(assignment, CSP):
     unassigned = {x | x not in assignment}
@@ -261,6 +308,9 @@ function SelectCombined(assignment, CSP):
 Explore the search tree by going as deep as possible before backtracking.
 
 **Algorithm 11 (DFS):**
+
+This implements depth-first search, which explores the search tree by going as deep as possible before backtracking. It's memory-efficient and often finds solutions quickly, but may get stuck in deep branches.
+
 ```
 function DFS(assignment, CSP):
     if assignment is complete:
@@ -283,6 +333,9 @@ function DFS(assignment, CSP):
 Explore all nodes at the current level before moving to the next level.
 
 **Algorithm 12 (BFS):**
+
+This implements breadth-first search using a queue to explore all nodes at the current level before moving to the next level. It guarantees finding the shallowest solution but requires significant memory for storing the queue.
+
 ```
 function BFS(CSP):
     queue = [empty_assignment]
@@ -306,6 +359,9 @@ function BFS(CSP):
 Combine the space efficiency of DFS with the completeness of BFS.
 
 **Algorithm 13 (Iterative Deepening):**
+
+This algorithm combines the space efficiency of DFS with the completeness of BFS by running DFS with increasing depth limits. It finds the shallowest solution while using only O(d) memory, where d is the solution depth.
+
 ```
 function IterativeDeepening(CSP):
     for depth = 1 to |X|:
@@ -339,6 +395,9 @@ function LimitedDFS(assignment, CSP, limit):
 For optimization problems, maintain the best solution found and prune branches that cannot improve it.
 
 **Algorithm 14 (Branch and Bound):**
+
+This optimization algorithm maintains the best solution found so far and prunes branches that cannot improve upon it. It uses lower bounds to determine when a branch should be abandoned, making it efficient for optimization problems.
+
 ```
 function BranchAndBound(assignment, CSP, objective, best_solution):
     if assignment is complete:
@@ -365,6 +424,9 @@ function BranchAndBound(assignment, CSP, objective, best_solution):
 Always expand the node with the best heuristic value.
 
 **Algorithm 15 (Best-First Search):**
+
+This algorithm uses a priority queue to always expand the node with the best heuristic value. It's guided by the heuristic function to focus search on the most promising areas of the search space.
+
 ```
 function BestFirst(CSP, heuristic):
     queue = PriorityQueue()
@@ -390,6 +452,9 @@ function BestFirst(CSP, heuristic):
 Use f(n) = g(n) + h(n) where g(n) is the cost so far and h(n) is the heuristic estimate.
 
 **Algorithm 16 (A* Search):**
+
+This is the A* search algorithm that uses f(n) = g(n) + h(n) where g(n) is the actual cost from the start and h(n) is the heuristic estimate to the goal. It's optimal when the heuristic is admissible.
+
 ```
 function AStar(CSP, heuristic):
     queue = PriorityQueue()
@@ -419,6 +484,9 @@ function AStar(CSP, heuristic):
 Distribute search across multiple processors by assigning different branches to different processors.
 
 **Algorithm 17 (Parallel Backtracking):**
+
+This algorithm distributes the search across multiple processors by dividing the search space into branches. Each processor works on a different branch independently, and the first processor to find a solution returns it.
+
 ```
 function ParallelBacktrack(CSP, num_processors):
     // Divide search space
@@ -442,6 +510,9 @@ function ParallelBacktrack(CSP, num_processors):
 Idle processors steal work from busy processors.
 
 **Algorithm 18 (Work Stealing):**
+
+This work-stealing algorithm allows idle processors to steal work from busy processors. Each processor maintains its own work queue, and when empty, it attempts to steal work from other processors to maintain load balance.
+
 ```
 function WorkStealing(CSP):
     // Each processor maintains a work queue
@@ -464,6 +535,9 @@ function WorkStealing(CSP):
 Start with a complete assignment and iteratively improve it.
 
 **Algorithm 19 (Local Search):**
+
+This local search algorithm starts with a complete assignment and iteratively improves it by moving to better neighboring solutions. It continues until no improving neighbor can be found, potentially reaching a local optimum.
+
 ```
 function LocalSearch(CSP, initial_assignment):
     current = initial_assignment
@@ -483,6 +557,9 @@ function LocalSearch(CSP, initial_assignment):
 Accept worse solutions with decreasing probability to escape local optima.
 
 **Algorithm 20 (Simulated Annealing):**
+
+This metaheuristic algorithm accepts worse solutions with decreasing probability to escape local optima. The temperature parameter controls the acceptance probability, starting high and gradually decreasing to focus the search.
+
 ```
 function SimulatedAnnealing(CSP, initial_assignment, temperature):
     current = initial_assignment
@@ -503,6 +580,9 @@ function SimulatedAnnealing(CSP, initial_assignment, temperature):
 Use evolutionary principles to evolve better solutions.
 
 **Algorithm 21 (Genetic Algorithm):**
+
+This evolutionary algorithm maintains a population of solutions and evolves them through selection, crossover, and mutation operations. It uses principles from natural evolution to explore the search space and find good solutions.
+
 ```
 function GeneticAlgorithm(CSP, population_size):
     population = generate_random_population(population_size)
@@ -529,6 +609,9 @@ function GeneticAlgorithm(CSP, population_size):
 Maintain a list of recently visited solutions to avoid cycling.
 
 **Algorithm 22 (Tabu Search):**
+
+This metaheuristic maintains a tabu list of recently visited solutions to prevent cycling. It always moves to the best non-tabu neighbor, even if it's worse than the current solution, helping escape local optima.
+
 ```
 function TabuSearch(CSP, initial_assignment, tabu_size):
     current = initial_assignment

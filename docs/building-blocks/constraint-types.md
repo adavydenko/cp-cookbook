@@ -127,6 +127,9 @@ x ↔ y (IFF)
 ```
 
 **Implementation Examples:**
+
+This code demonstrates boolean constraint implementation in OR-Tools CP-SAT. It shows how to create boolean variables and implement logical operations including AND, OR, NOT, implication, and equivalence operations.
+
 ```python
 # Boolean variables
 x = model.NewBoolVar('x')
@@ -153,6 +156,9 @@ b ↔ (x ∈ {1, 2, 3})
 ```
 
 **Implementation Examples:**
+
+This code shows how to implement reified constraints where boolean variables control when constraints are enforced. It demonstrates conditional constraint activation using OnlyEnforceIf and OnlyEnforceIf with negation.
+
 ```python
 # Reified equality
 b = model.NewBoolVar('b')
@@ -181,6 +187,9 @@ Ensures all variables have different values.
 - **Applications:** Assignment problems, scheduling, routing
 
 **Implementation Examples:**
+
+This code demonstrates the AllDifferent constraint implementation, ensuring all variables in a list have distinct values. It shows both basic usage and how to exclude specific variables from the constraint.
+
 ```python
 # AllDifferent
 model.AddAllDifferent([x[i] for i in range(n)])
@@ -203,6 +212,9 @@ Ensures resource capacity is not exceeded over time.
 - **Applications:** Project scheduling, resource allocation
 
 **Implementation Examples:**
+
+This code implements the Cumulative constraint for resource-constrained scheduling. It ensures that the total resource demand at any time point does not exceed the available capacity, with parameters for start times, durations, resource demands, and total capacity.
+
 ```python
 # Cumulative constraint
 model.AddCumulativeConstraint(
@@ -227,6 +239,9 @@ Ensures `value = a[index]`.
 - **Applications:** Dynamic programming, table constraints
 
 **Implementation Examples:**
+
+This code demonstrates the Element constraint for table lookups, where a variable index selects a value from an array. It shows both basic element access and conditional element constraints with bounds checking.
+
 ```python
 # Element constraint
 model.AddElement(index, [a[i] for i in range(n)], value)
@@ -249,6 +264,9 @@ Ensures the variables form a Hamiltonian circuit.
 - **Applications:** TSP, vehicle routing, sequencing
 
 **Implementation Examples:**
+
+This code implements the Circuit constraint for Hamiltonian circuit problems, ensuring variables form a valid tour visiting each node exactly once. It shows both basic circuit constraints and cost-optimized circuit constraints for TSP-like problems.
+
 ```python
 # Circuit constraint
 model.AddCircuit([x[i] for i in range(n)])
@@ -274,6 +292,9 @@ x ≤ y (x can finish when y starts)
 ```
 
 **Implementation Examples:**
+
+This code demonstrates temporal constraint implementation for scheduling problems. It shows how to enforce precedence relationships between tasks, including strict ordering where one task must finish before another starts, and flexible ordering where tasks can overlap.
+
 ```python
 # Precedence
 model.Add(x + duration_x <= y)
@@ -296,6 +317,9 @@ x ∈ [earliest, latest] with flexibility
 ```
 
 **Implementation Examples:**
+
+This code implements time window constraints for flexible scheduling. It shows how to enforce earliest and latest start time bounds for tasks, enabling flexible scheduling within specified time ranges while maintaining temporal feasibility.
+
 ```python
 # Time windows
 model.Add(earliest[i] <= start[i])
@@ -320,6 +344,9 @@ model.Add(earliest[i] <= start[i] <= latest[i])
 ```
 
 **Implementation Examples:**
+
+This code implements resource capacity constraints for multi-resource scheduling problems. It shows how to enforce capacity limits for both single and multiple resource types, ensuring total resource usage never exceeds available capacity.
+
 ```python
 # Single resource capacity
 model.Add(sum(resource_usage[i] for i in range(n)) <= capacity)
@@ -343,6 +370,9 @@ share[i][j] ∈ {0, 1} (task i shares resource j)
 ```
 
 **Implementation Examples:**
+
+This code implements resource allocation constraints for task-resource assignment problems. It creates boolean variables for each task-resource pair and ensures each task is assigned to exactly one resource, enabling optimal resource allocation in scheduling problems.
+
 ```python
 # Resource allocation
 assign = [[model.NewBoolVar(f'assign_{i}_{j}') for j in range(num_resources)] 
@@ -369,6 +399,9 @@ Ensures the sequence of variables is accepted by a finite automaton.
 - **Applications:** Scheduling patterns, sequence validation
 
 **Implementation Examples:**
+
+This code implements the Regular constraint for pattern matching in sequences. It ensures that a sequence of variables follows a pattern defined by a finite automaton, with optional cost optimization for finding the least expensive valid sequence.
+
 ```python
 # Regular constraint
 model.AddRegular([x[i] for i in range(n)], automaton)
@@ -391,6 +424,9 @@ Ensures the tuple of variables is in the given table.
 - **Applications:** Complex business rules, data validation
 
 **Implementation Examples:**
+
+This code implements the Table constraint for enforcing complex business rules and data validation. It ensures that variable tuples match entries in a predefined table, with optional cost-based optimization for finding the most economical valid combinations.
+
 ```python
 # Table constraint
 model.AddTable([x[i] for i in range(n)], table)
@@ -413,6 +449,9 @@ Ensures consecutive variables with the same value form stretches of specified le
 - **Applications:** Shift scheduling, work patterns
 
 **Implementation Examples:**
+
+This code implements the Stretch constraint for scheduling patterns and work sequences. It ensures that consecutive variables with the same value form stretches of specified minimum and maximum lengths, with optional value-specific stretch constraints for complex scheduling requirements.
+
 ```python
 # Stretch constraint
 model.AddStretch([x[i] for i in range(n)], [min_length, max_length])
@@ -435,6 +474,9 @@ x ∈ {1, 2, 3} ∧ y ∈ {2, 3, 4} ∧ x ≠ y
 ```
 
 **Implementation Examples:**
+
+This code demonstrates constraint composition by combining multiple constraints to create complex relationships. It shows how to chain arithmetic constraints and combine domain restrictions with inequality constraints for sophisticated problem modeling.
+
 ```python
 # Constraint composition
 model.Add(x + y == z)
@@ -458,6 +500,9 @@ x < y (preferred, penalty if violated)
 ```
 
 **Implementation Examples:**
+
+This code implements soft constraints that can be violated with penalties. It uses boolean variables to track violations and minimizes the total number of constraint violations, enabling flexible optimization where some constraints are preferred but not strictly required.
+
 ```python
 # Soft constraint
 violation = model.NewBoolVar('violation')

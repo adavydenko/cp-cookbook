@@ -18,6 +18,8 @@ This document covers the mathematical foundations of optimization in constraint 
 
 **Definition 1 (Linear Program):**
 A linear program (LP) is an optimization problem of the form:
+
+*This code block defines the standard mathematical formulation of a linear programming problem. It shows the canonical form with an objective function to minimize, linear inequality constraints, and non-negativity constraints on all variables. This is the foundation for all linear optimization problems.*
 ```
 minimize: c^T x
 subject to: Ax ≤ b
@@ -31,6 +33,8 @@ where:
 
 **Definition 2 (Standard Form):**
 The standard form of an LP is:
+
+*This code block shows the standard form of a linear program where all constraints are equalities rather than inequalities. This form is essential for the simplex method and other algorithmic approaches, as it provides a consistent mathematical structure for optimization algorithms.*
 ```
 minimize: c^T x
 subject to: Ax = b
@@ -39,6 +43,8 @@ subject to: Ax = b
 
 **Definition 3 (Dual Form):**
 The dual of the LP above is:
+
+*This code block presents the dual linear program, which is derived from the primal problem through a systematic transformation. The dual provides important theoretical insights and practical bounds for optimization problems, with the dual variables representing shadow prices of the primal constraints.*
 ```
 maximize: b^T y
 subject to: A^T y ≤ c
@@ -66,6 +72,8 @@ For optimal solutions x* and y*:
 ### **Simplex Method**
 
 **Algorithm 1 (Simplex Method):**
+
+*This code block implements the classic simplex algorithm for solving linear programs. The algorithm iteratively moves from one basic feasible solution to another by pivoting operations, improving the objective value at each step until optimality is reached. It's the foundation of linear programming solvers.*
 ```
 function Simplex(c, A, b):
     // Convert to standard form
@@ -131,6 +139,8 @@ For optimal solutions x* and y*:
 
 **Definition 6 (Integer Linear Program):**
 An integer linear program (ILP) is:
+
+*This code block defines an integer linear program where all decision variables must take integer values. This constraint makes the problem significantly harder to solve than continuous linear programs, requiring specialized algorithms like branch-and-bound or cutting plane methods.*
 ```
 minimize: c^T x
 subject to: Ax ≤ b
@@ -139,6 +149,8 @@ subject to: Ax ≤ b
 
 **Definition 7 (Mixed Integer Linear Program):**
 A mixed integer linear program (MILP) is:
+
+*This code block defines a mixed integer linear program where only a subset of variables must be integer while others can be continuous. This formulation is common in practical optimization problems where some decisions are discrete (like choosing items) while others are continuous (like quantities).*
 ```
 minimize: c^T x
 subject to: Ax ≤ b
@@ -150,6 +162,8 @@ subject to: Ax ≤ b
 
 **Definition 8 (LP Relaxation):**
 The LP relaxation of an ILP is obtained by relaxing the integrality constraints:
+
+*This code block shows how to create a linear programming relaxation of an integer program by removing the integrality constraints. This relaxation provides a lower bound for the original problem and is the starting point for branch-and-bound algorithms.*
 ```
 minimize: c^T x
 subject to: Ax ≤ b
@@ -162,6 +176,8 @@ The optimal value of the LP relaxation provides a lower bound for the ILP.
 ### **Branch and Bound for ILP**
 
 **Algorithm 2 (Branch and Bound for ILP):**
+
+*This code block implements the branch-and-bound algorithm for solving integer linear programs. The algorithm recursively divides the problem into subproblems by branching on fractional variables, using the LP relaxation to provide bounds and prune unpromising branches. It's the fundamental method for solving integer programming problems.*
 ```
 function BranchAndBound(ILP):
     // Solve LP relaxation
@@ -202,6 +218,8 @@ A Fully Polynomial-Time Approximation Scheme (FPTAS) is a PTAS where the running
 ### **Classic Approximation Algorithms**
 
 **Algorithm 3 (2-Approximation for Vertex Cover):**
+
+*This code block implements a simple greedy algorithm for the vertex cover problem. The algorithm repeatedly selects an arbitrary edge and adds both endpoints to the cover, then removes all edges incident to those vertices. This greedy approach guarantees a solution within twice the optimal size.*
 ```
 function VertexCoverApprox(G):
     C = {}
@@ -219,6 +237,8 @@ function VertexCoverApprox(G):
 The algorithm above is a 2-approximation for Vertex Cover.
 
 **Algorithm 4 (3/2-Approximation for Metric TSP):**
+
+*This code block implements Christofides' algorithm for the metric traveling salesman problem. The algorithm constructs a minimum spanning tree, finds an Eulerian tour, and then shortcuts it to create a Hamiltonian cycle. This approach provides a 3/2-approximation for metric TSP instances.*
 ```
 function MetricTSPApprox(G):
     // Find minimum spanning tree
@@ -239,6 +259,8 @@ Christofides' algorithm is a 3/2-approximation for Metric TSP.
 ### **LP Rounding**
 
 **Algorithm 5 (LP Rounding for Set Cover):**
+
+*This code block implements LP rounding for the set cover problem. The algorithm solves the linear programming relaxation and then rounds fractional solutions using a threshold-based approach. This method provides provable approximation guarantees for the set cover problem.*
 ```
 function SetCoverLP(G):
     // Solve LP relaxation
@@ -263,6 +285,8 @@ LP rounding gives an f-approximation for Set Cover, where f is the maximum frequ
 
 **Definition 12 (Lagrangian Function):**
 For an optimization problem:
+
+*This code block shows the general form of a constrained optimization problem and its corresponding Lagrangian function. The Lagrangian incorporates the constraints into the objective function using Lagrange multipliers, transforming the constrained problem into an unconstrained one.*
 ```
 minimize: f(x)
 subject to: g(x) ≤ 0
@@ -274,6 +298,8 @@ where λ ≥ 0 and μ are Lagrange multipliers.
 
 **Definition 13 (Lagrangian Dual):**
 The Lagrangian dual is:
+
+*This code block defines the Lagrangian dual problem, which maximizes the dual function over the Lagrange multipliers. The dual provides a lower bound for the original problem and is central to duality theory in optimization.*
 ```
 maximize: d(λ, μ)
 subject to: λ ≥ 0
@@ -294,6 +320,8 @@ where x* and (λ*, μ*) are optimal solutions.
 ### **Subgradient Method**
 
 **Algorithm 6 (Subgradient Method):**
+
+*This code block implements the subgradient method for solving Lagrangian dual problems. The algorithm iteratively updates the Lagrange multipliers using subgradient information, with adaptive step sizes to ensure convergence. This method is widely used for solving large-scale optimization problems with complicating constraints.*
 ```
 function SubgradientMethod(problem):
     λ = initial_multipliers
@@ -328,6 +356,8 @@ A cutting plane is a valid inequality that cuts off the current fractional solut
 ### **Gomory Cuts**
 
 **Algorithm 7 (Gomory Cuts):**
+
+*This code block implements the Gomory cutting plane method for integer linear programming. The algorithm iteratively generates valid inequalities (cuts) that eliminate fractional solutions, forcing the LP relaxation toward integer solutions. This method is guaranteed to converge to the optimal integer solution.*
 ```
 function GomoryCuts(ILP):
     x_lp = solve_lp_relaxation(ILP)
@@ -355,6 +385,8 @@ Gomory cuts converge to the optimal integer solution in a finite number of itera
 
 **Definition 16 (Chvátal-Gomory Cut):**
 For a constraint Σᵢ aᵢxᵢ ≤ b, the Chvátal-Gomory cut is:
+
+*This code block defines Chvátal-Gomory cuts, which are derived by taking the floor of coefficients and the right-hand side of constraints. These cuts are valid for the integer hull of the polyhedron and are fundamental to cutting plane methods in integer programming.*
 Σᵢ ⌊aᵢ⌋xᵢ ≤ ⌊b⌋
 
 **Theorem 14 (Chvátal-Gomory Cuts):**
@@ -365,6 +397,8 @@ Chvátal-Gomory cuts are valid for the integer hull of the polyhedron.
 ### **Combined Approach**
 
 **Algorithm 8 (Branch and Cut):**
+
+*This code block implements the branch-and-cut algorithm, which combines branch-and-bound with cutting plane methods. The algorithm first tries to improve the LP relaxation with cutting planes, then branches on fractional variables if necessary. This hybrid approach is the state-of-the-art method for solving integer linear programs.*
 ```
 function BranchAndCut(ILP):
     // Solve LP relaxation
@@ -405,6 +439,8 @@ function BranchAndCut(ILP):
 3. **Stability:** Choose cuts that improve the LP bound significantly
 
 **Algorithm 9 (Cut Selection):**
+
+*This code block implements a cut selection strategy for branch-and-cut algorithms. The algorithm evaluates candidate cuts based on their violation of the current solution and selects the most promising ones while limiting the total number of cuts to maintain computational efficiency.*
 ```
 function SelectCuts(ILP, x_lp, candidate_cuts):
     selected_cuts = {}
@@ -426,6 +462,8 @@ function SelectCuts(ILP, x_lp, candidate_cuts):
 ### **Column Generation**
 
 **Algorithm 10 (Column Generation):**
+
+*This code block implements the column generation algorithm for solving large-scale linear programs with exponentially many variables. The algorithm iteratively solves a restricted master problem and generates new columns (variables) by solving a pricing subproblem, adding only profitable columns to improve the solution.*
 ```
 function ColumnGeneration(problem):
     // Start with initial columns
@@ -454,6 +492,8 @@ function ColumnGeneration(problem):
 ### **Benders Decomposition**
 
 **Algorithm 11 (Benders Decomposition):**
+
+*This code block implements Benders decomposition for solving large-scale optimization problems with complicating variables. The algorithm alternates between solving a master problem and subproblems, generating cuts to iteratively improve the solution. This method is particularly effective for problems with block structure.*
 ```
 function BendersDecomposition(problem):
     // Initialize master problem
@@ -484,6 +524,8 @@ function BendersDecomposition(problem):
 
 **Definition 18 (Semidefinite Program):**
 A semidefinite program (SDP) is:
+
+*This code block defines a semidefinite program, which is a generalization of linear programming where the decision variable is a matrix that must be positive semidefinite. SDPs provide powerful relaxations for many combinatorial optimization problems and are solved using interior-point methods.*
 ```
 minimize: C • X
 subject to: Aᵢ • X = bᵢ for i = 1, ..., m

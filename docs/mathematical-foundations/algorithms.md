@@ -17,6 +17,9 @@ This document provides a comprehensive treatment of classic constraint satisfact
 ### **Backtracking Algorithm**
 
 **Algorithm 1 (Basic Backtracking):**
+
+This is the fundamental backtracking algorithm that systematically explores the search space by assigning values to variables and backtracking when constraints are violated. It uses a recursive approach to build complete assignments one variable at a time.
+
 ```
 function Backtrack(assignment, CSP):
     if assignment is complete:
@@ -45,6 +48,9 @@ Backtracking is sound and complete for finite CSPs.
 ### **Backtracking with Forward Checking**
 
 **Algorithm 2 (Forward Checking):**
+
+This enhanced backtracking algorithm incorporates forward checking to immediately remove values from unassigned variables that become inconsistent after each assignment. The ForwardCheck function validates that all unassigned variables still have valid values.
+
 ```
 function BacktrackFC(assignment, CSP):
     if assignment is complete:
@@ -84,6 +90,9 @@ function ForwardCheck(assignment, CSP):
 ### **Backtracking with Arc Consistency**
 
 **Algorithm 3 (AC Backtracking):**
+
+This algorithm applies arc consistency checking before each recursive call using AC3. It filters out inconsistent values from domains, potentially reducing the search space and improving efficiency compared to basic backtracking.
+
 ```
 function BacktrackAC(assignment, CSP):
     if assignment is complete:
@@ -113,6 +122,9 @@ function BacktrackAC(assignment, CSP):
 ### **AC-3 Algorithm**
 
 **Algorithm 4 (AC-3):**
+
+This is the classic arc consistency algorithm that maintains a queue of arcs to be revised. It repeatedly removes inconsistent values from domains until no more revisions are possible, ensuring arc consistency across all constraints.
+
 ```
 function AC3(CSP):
     queue = {(xᵢ, xⱼ) | constraint exists between xᵢ and xⱼ}
@@ -145,6 +157,9 @@ AC-3 correctly establishes arc consistency and terminates.
 ### **AC-4 Algorithm**
 
 **Algorithm 5 (AC-4):**
+
+This is an optimal arc consistency algorithm that uses support counting to avoid redundant work. It maintains counters for each value-support pair and only revises arcs when supports are lost, making it more efficient than AC-3.
+
 ```
 function AC4(CSP):
     // Initialize support sets
@@ -177,6 +192,9 @@ function AC4(CSP):
 ### **AC-6 Algorithm**
 
 **Algorithm 6 (AC-6):**
+
+This algorithm improves upon AC-4 by using a more efficient data structure for tracking supports. It maintains a list of supports for each value and only processes arcs when supports are actually lost, reducing computational overhead.
+
 ```
 function AC6(CSP):
     // Initialize support sets (one support per value)
@@ -211,6 +229,9 @@ function AC6(CSP):
 ### **Maintaining Arc Consistency (MAC)**
 
 **Algorithm 7 (MAC):**
+
+This algorithm combines backtracking with maintaining arc consistency (MAC). It applies arc consistency at each node and restores domains when backtracking, ensuring that the search space remains arc consistent throughout the search process.
+
 ```
 function MAC(assignment, CSP):
     if assignment is complete:
@@ -240,6 +261,9 @@ function MAC(assignment, CSP):
 ### **Conflict-Directed Backjumping**
 
 **Algorithm 8 (Conflict-Directed Backjumping):**
+
+This intelligent backtracking algorithm jumps back to the source of conflicts instead of chronologically backtracking. It maintains a conflict set for each variable to identify which previous assignments caused the current failure.
+
 ```
 function CBJ(assignment, CSP):
     if assignment is complete:
@@ -276,6 +300,9 @@ function CBJ(assignment, CSP):
 ### **Dynamic Backtracking**
 
 **Algorithm 9 (Dynamic Backtracking):**
+
+This advanced backtracking algorithm maintains nogood sets to avoid repeating the same mistakes. It learns from failures by recording incompatible value combinations and uses this information to guide future search decisions.
+
 ```
 function DynamicBacktrack(assignment, CSP):
     if assignment is complete:
@@ -309,6 +336,9 @@ function DynamicBacktrack(assignment, CSP):
 ### **Local Search for CSP**
 
 **Algorithm 10 (Min-Conflicts):**
+
+This local search algorithm starts with a complete assignment and iteratively improves it by selecting variables that violate constraints and assigning them values that minimize the number of conflicts. It's particularly effective for constraint satisfaction problems.
+
 ```
 function MinConflicts(CSP, max_steps):
     assignment = generate_random_assignment(CSP)
@@ -339,6 +369,9 @@ function MinConflicts(CSP, max_steps):
 ### **Hybrid Search**
 
 **Algorithm 11 (Hybrid Search):**
+
+This algorithm combines local search with systematic search. It first uses local search to find a good initial assignment, then switches to systematic backtracking to find an exact solution or prove unsatisfiability.
+
 ```
 function HybridSearch(CSP):
     // Phase 1: Local search
@@ -360,6 +393,9 @@ function HybridSearch(CSP):
 ### **Branch and Bound for COP**
 
 **Algorithm 12 (Branch and Bound):**
+
+This optimization algorithm maintains the best solution found so far and prunes branches that cannot improve upon it. It uses lower bounds to determine when a branch should be abandoned, making it efficient for optimization problems.
+
 ```
 function BranchAndBound(assignment, CSP, objective, best_solution):
     if assignment is complete:
@@ -388,6 +424,9 @@ function BranchAndBound(assignment, CSP, objective, best_solution):
 ### **Iterative Improvement**
 
 **Algorithm 13 (Iterative Improvement):**
+
+This local search algorithm starts with an initial assignment and iteratively improves it by making small changes that reduce the objective function. It continues until no improving move can be found, potentially reaching a local optimum.
+
 ```
 function IterativeImprovement(CSP, initial_assignment):
     current = initial_assignment
@@ -419,6 +458,9 @@ function IterativeImprovement(CSP, initial_assignment):
 ### **Parallel Backtracking**
 
 **Algorithm 14 (Parallel Backtracking):**
+
+This algorithm distributes the search across multiple processors by dividing the search space into branches. Each processor works on a different branch independently, and the first processor to find a solution returns it.
+
 ```
 function ParallelBacktrack(CSP, num_processors):
     // Divide search space
@@ -444,6 +486,9 @@ function ParallelBacktrack(CSP, num_processors):
 ### **Work Stealing**
 
 **Algorithm 15 (Work Stealing):**
+
+This work-stealing algorithm allows idle processors to steal work from busy processors. Each processor maintains its own work queue, and when empty, it attempts to steal work from other processors to maintain load balance.
+
 ```
 function WorkStealing(CSP):
     // Each processor maintains a work queue
@@ -468,6 +513,9 @@ function WorkStealing(CSP):
 ### **Constraint Programming with Learning**
 
 **Algorithm 16 (CP with Learning):**
+
+This algorithm incorporates learning mechanisms to avoid repeating the same mistakes. It maintains nogood sets and uses them to guide the search, potentially learning new constraints that help prune the search space more effectively.
+
 ```
 function CPLearning(assignment, CSP):
     if assignment is complete:
@@ -501,6 +549,9 @@ function CPLearning(assignment, CSP):
 ### **Stochastic Local Search**
 
 **Algorithm 17 (Stochastic Local Search):**
+
+This metaheuristic algorithm uses randomization to escape local optima. It occasionally accepts worse solutions to explore different regions of the search space, helping to find better solutions than pure local search.
+
 ```
 function StochasticLocalSearch(CSP, max_iterations):
     assignment = generate_random_assignment(CSP)
@@ -530,6 +581,9 @@ function StochasticLocalSearch(CSP, max_iterations):
 ### **Genetic Algorithm for CSP**
 
 **Algorithm 18 (Genetic Algorithm):**
+
+This evolutionary algorithm maintains a population of solutions and evolves them through selection, crossover, and mutation operations. It uses principles from natural evolution to explore the search space and find good solutions.
+
 ```
 function GeneticAlgorithm(CSP, population_size, generations):
     population = generate_random_population(population_size)
