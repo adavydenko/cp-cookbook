@@ -5,11 +5,14 @@ This guide provides fundamental building blocks that students can use to solve c
 ## 📚 Table of Contents
 
 1. [Basic Concepts](basic-concepts.md) - Variables, domains, constraints, and solutions
-2. [Constraint Types](constraint-types.md) - Comprehensive constraint catalog
-3. [Modeling Patterns](modeling-patterns.md) - Common problem modeling approaches
-4. [Search Strategies](search-strategies.md) - Variable ordering and value selection
-5. [Optimization Techniques](optimization-techniques.md) - Objective functions and optimization
-6. [Problem Decomposition](problem-decomposition.md) - Breaking down complex problems
+2. [Problem Identification](problem-identification.md) - When to use CP vs other paradigms
+3. [Problem Analysis Framework](problem-analysis-framework.md) - Systematic problem decomposition
+4. [Testing and Validation](testing-validation.md) - Ensuring correct CP solutions
+5. [Constraint Types](constraint-types.md) - Comprehensive constraint catalog
+6. [Modeling Patterns](modeling-patterns.md) - Common problem modeling approaches
+7. [Search Strategies](search-strategies.md) - Variable ordering and value selection
+8. [Optimization Techniques](optimization-techniques.md) - Objective functions and optimization
+9. [Problem Decomposition](problem-decomposition.md) - Breaking down complex problems
 
 ## 🎯 Learning Approach
 

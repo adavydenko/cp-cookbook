@@ -122,8 +122,9 @@ Phase 3: Advanced Apps (Weeks 9-12)   Phase 4: Mastery (Weeks 13-16)
 **Learning Objectives**: Variable domains, basic constraints, feasibility vs optimization
 
 **Essential Preparation:**
-- **FIRST**: Read [Basic Concepts Guide](docs/building-blocks/basic-concepts.md) - Manual vs Framework comparison
-- **SECOND**: Study [Building Blocks Introduction](docs/building-blocks/README.md) for overview
+- **FIRST**: Read [Problem Identification Guide](docs/building-blocks/problem-identification.md) - When to use CP
+- **SECOND**: Read [Basic Concepts Guide](docs/building-blocks/basic-concepts.md) - Manual vs Framework comparison
+- **THIRD**: Study [Building Blocks Introduction](docs/building-blocks/README.md) for overview
 
 **Problems to Complete:**
 - `problems-ct/1_basic-csp_covid-testing-centers_basic.md` (30 min)
@@ -369,17 +370,27 @@ Phase 3: Advanced Apps (Weeks 9-12)   Phase 4: Mastery (Weeks 13-16)
 Leverage our comprehensive documentation suite for maximum learning efficiency:
 
 #### **Phase 1: Foundation Building (Week 1)**
-1. **Start with [Basic Concepts](docs/building-blocks/basic-concepts.md)**
-   - Read the manual vs framework comparison FIRST
+1. **Start with [Problem Identification](docs/building-blocks/problem-identification.md)**
+   - Learn when to use CP vs other paradigms
+   - Understand CP suitability criteria
+   - Practice the 5-question suitability test
+
+2. **Study [Basic Concepts](docs/building-blocks/basic-concepts.md)**
+   - Read the manual vs framework comparison
    - Understand why CP frameworks exist
    - Practice the included basic examples
 
-2. **Study [Building Blocks Guide](docs/building-blocks/README.md)**
+3. **Learn [Problem Analysis Framework](docs/building-blocks/problem-analysis-framework.md)**
+   - Master the 5-question analysis method
+   - Practice systematic problem decomposition
+   - Learn to identify variables, constraints, and objectives
+
+4. **Study [Building Blocks Guide](docs/building-blocks/README.md)**
    - Master essential patterns before tackling problems
    - Understand constraint families conceptually
    - Learn modeling best practices
 
-3. **Review [Mathematical Foundations](docs/mathematical-foundations/README.md)**
+5. **Review [Mathematical Foundations](docs/mathematical-foundations/README.md)**
    - Solidify theoretical understanding
    - Connect concepts to practical applications
 
@@ -395,12 +406,18 @@ Leverage our comprehensive documentation suite for maximum learning efficiency:
    - Build coding confidence
 
 #### **Phase 3: Advanced Applications (Weeks 5+)**
-1. **Study [Advanced Techniques](docs/advanced-techniques/README.md)**
+1. **Study [Testing and Validation](docs/building-blocks/testing-validation.md)**
+   - Learn unit testing strategies for CP models
+   - Master debugging techniques
+   - Practice solution validation
+
+2. **Study [Advanced Techniques](docs/advanced-techniques/README.md)**
+   - [Scalability and Production](docs/advanced-techniques/scalability-production.md) for production deployment
    - Dynamic CP for evolving problems
    - Large-scale optimization methods
    - Cutting-edge research approaches
 
-2. **Create Your Own Extensions**
+3. **Create Your Own Extensions**
    - Modify existing problems
    - Develop new scenarios
    - Contribute to the collection

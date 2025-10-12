@@ -4,13 +4,14 @@ This section covers sophisticated constraint programming techniques for handling
 
 ## 📚 Table of Contents
 
-1. [Dynamic Constraint Programming](dynamic-cp.md) - Time-evolving problems and constraints
-2. [Large-Scale Optimization](large-scale-optimization.md) - Memory-efficient techniques for huge problems
-3. [Decomposition Methods](decomposition-methods.md) - Breaking complex problems into manageable parts
-4. [Hybrid Approaches](hybrid-approaches.md) - Combining CP with other optimization paradigms
-5. [Real-Time Optimization](real-time-optimization.md) - Online algorithms and anytime methods
-6. [Uncertainty Management](uncertainty-management.md) - Stochastic and robust optimization
-7. [Performance Optimization](performance-optimization.md) - Solver tuning and efficiency techniques
+1. [Scalability and Production](scalability-production.md) - Production-ready CP optimization and deployment
+2. [Dynamic Constraint Programming](dynamic-cp.md) - Time-evolving problems and constraints
+3. [Large-Scale Optimization](large-scale-optimization.md) - Memory-efficient techniques for huge problems
+4. [Decomposition Methods](decomposition-methods.md) - Breaking complex problems into manageable parts
+5. [Hybrid Approaches](hybrid-approaches.md) - Combining CP with other optimization paradigms
+6. [Real-Time Optimization](real-time-optimization.md) - Online algorithms and anytime methods
+7. [Uncertainty Management](uncertainty-management.md) - Stochastic and robust optimization
+8. [Performance Optimization](performance-optimization.md) - Solver tuning and efficiency techniques
 
 ## 🎯 Advanced Challenges
 
